@@ -28,8 +28,7 @@ if ($usuario) {
 
     banco($server, $user, $password, $db, $sql);
 
-    $link = "http://localhost/Axetudo/recuperacao/nova_senha.php?token=" . $token;
-
+    $link = "http://localhost/AxeTudo/Lucas%20Silva%20EI-31/recuperacao/nova_senha.php?token=" . $token;
     $mail = new PHPMailer(true);
 
     try {

@@ -12,7 +12,7 @@ if (!isset($_SESSION['id_usuario'])) {
 
 $id_usuario = $_SESSION['id_usuario'];
 
-$consulta = "SELECT itens_carrinho.id_item_carrinho AS id_carrinho FROM carrinhos WHERE id_usuario = '$id_usuario'";
+$consulta = "SELECT id_carrinho FROM carrinhos WHERE id_usuario = '$id_usuario'";
 
 $resultado = banco($server, $user, $password, $db, $consulta);
 $carrinho = $resultado->fetch_assoc();
@@ -22,7 +22,7 @@ $itens = false;
 if ($carrinho) {
     $id_carrinho = $carrinho['id_carrinho'];
 
-    $consulta = "SELECT itens_carrinho.id, produtos.nome, produtos.preco, itens_carrinho.quantidade FROM itens_carrinho
+    $consulta = "SELECT itens_carrinho.id_item_carrinho, produtos.nome, produtos.preco, itens_carrinho.quantidade FROM itens_carrinho
                  INNER JOIN produtos
                  ON itens_carrinho.id_produto = produtos.id_produto
                  WHERE itens_carrinho.id_carrinho = '$id_carrinho'";
