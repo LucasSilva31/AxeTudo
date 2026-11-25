@@ -28,7 +28,7 @@ if ($usuario) {
 
     banco($server, $user, $password, $db, $sql);
 
-    $link = "http://localhost/Axetudo2/recuperacao/nova_senha.php?token=" . $token;
+    $link = "http://localhost/Axetudo/recuperacao/nova_senha.php?token=" . $token;
 
     $mail = new PHPMailer(true);
 
