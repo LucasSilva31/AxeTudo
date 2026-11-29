@@ -11,6 +11,16 @@ if (!isset($_SESSION['id_usuario'])) {
 
 $id_usuario = $_SESSION['id_usuario'];
 $usuario = $_SESSION['usuario'];
+$forma_pagamento = $_POST['forma_pagamento'];
+
+if ($forma_pagamento != "Pix" &&
+    $forma_pagamento != "Cartão de crédito" &&
+    $forma_pagamento != "Cartão de débito" &&
+    $forma_pagamento != "Dinheiro") {
+
+    header("Location: confirma_dados.php");
+    exit;
+}
 
 $consulta = "SELECT id_carrinho FROM carrinhos
              WHERE id_usuario = '$id_usuario'";
@@ -19,7 +29,8 @@ $resultado = banco($server, $user, $password, $db, $consulta);
 $carrinho = $resultado->fetch_assoc();
 
 if (!$carrinho) {
-    die("Carrinho não encontrado.");
+    header("location:../index.php");
+    exit;
 }
 
 $id_carrinho = $carrinho['id_carrinho'];
@@ -42,11 +53,12 @@ while ($produto = $resultado->fetch_assoc()) {
 }
 
 if (count($produtos) == 0) {
-    die("Carrinho vazio.");
+    header("location:../index.php");
+    exit;
 }
 
-$consulta = "INSERT INTO vendidos (id_usuario, data, total)
-             VALUES ('$id_usuario', NOW(), '$total')";
+$consulta = "INSERT INTO vendidos (id_usuario, data, total, forma_pagamento)
+             VALUES ('$id_usuario', NOW(), '$total', '$forma_pagamento')";
 
 banco($server, $user, $password, $db, $consulta);
 
@@ -103,6 +115,8 @@ banco($server, $user, $password, $db, $consulta);
         <div class="info-compra">
             <p><strong>Pedido:</strong> #<?= $id_venda ?></p>
             <p><strong>Data:</strong> <?= date("d/m/Y") ?></p>
+            <p><strong>Forma de pagamento:</strong> <?= $forma_pagamento ?>
+            </p>
 
             <br>
 
