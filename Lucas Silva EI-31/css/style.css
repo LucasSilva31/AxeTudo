@@ -1,3 +1,4 @@
+
 * {
     margin: 0;
     padding: 0;
@@ -71,34 +72,87 @@ body {
     border-radius: 6px;
 }
 
+
+/* CONFIRMAÇÃO DA COMPRA */
+
 .confirmacao-body {
-    height: 100vh;
+    min-height: 100vh;
+    height: auto;
     display: flex;
     justify-content: center;
-    align-items: center;
+    align-items: flex-start;
+    padding: 40px 20px;
+    background-color: #0b0a08;
+    color: #f3efe6;
+    font-family: "Cinzel", serif;
 }
 
 .confirmacao-box {
     background-color: #15110e;
-    padding: 30px;
+    padding: 35px;
     border-radius: 10px;
-    width: 350px;
-    text-align: center;
+    width: 100%;
+    max-width: 650px;
+    text-align: left;
     border: 1px solid #3b2f24;
-
     display: flex;
     flex-direction: column;
-    gap: 15px;
+    gap: 18px;
 }
 
 .confirmacao-box h1 {
     font-family: "Bebas Neue", sans-serif;
+    font-size: 32px;
     color: #e6d3a3;
+    text-align: center;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #3b2f24;
 }
 
 .confirmacao-box h2 {
+    font-family: "Cinzel", serif;
+    font-size: 18px;
     color: #c6a35c;
+    margin-bottom: 5px;
 }
+
+.info-compra {
+    background-color: #100d0b;
+    border: 1px solid #3b2f24;
+    border-radius: 8px;
+    padding: 18px;
+    line-height: 1.8;
+    color: #f3efe6;
+}
+
+.info-compra p {
+    font-family: "Cinzel", serif;
+    font-size: 14px;
+    color: #f3efe6;
+}
+
+/* FORMAS DE PAGAMENTO */
+
+.confirmacao-box form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-family: "Cinzel", serif;
+    font-size: 14px;
+    color: #f3efe6;
+}
+
+.confirmacao-box input[type="radio"] {
+    accent-color: #c6a35c;
+    margin-right: 8px;
+    cursor: pointer;
+}
+
+.confirmacao-box form h2 {
+    margin-bottom: 5px;
+}
+
+/* BOTÕES */
 
 .acoes {
     display: flex;
@@ -122,6 +176,135 @@ body {
     color: #0b0a08;
 }
 
+/* BOTÕES DA CONFIRMAÇÃO */
+
+.confirmacao-box form button.voltar {
+    display: block;
+    width: 100%;
+    min-height: 45px;
+    margin-top: 10px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    background-color: #b08a3a;
+    color: #0b0a08;
+    font-family: "Cinzel", serif;
+    font-size: 14px;
+    font-weight: bold;
+    text-align: center;
+    cursor: pointer;
+    appearance: none;
+    transition: background-color 0.2s;
+}
+
+.confirmacao-box form button.voltar:hover {
+    background-color: #c6a35c;
+}
+
+.confirmacao-box a.cancelar {
+    display: block;
+    text-align: center;
+    padding: 12px;
+    border-radius: 6px;
+    background-color: #2a1f1a;
+    color: #e6d3a3;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.confirmacao-box a.cancelar:hover {
+    background-color: #3b2f24;
+}
+
+
+/* FORMAS DE PAGAMENTO */
+
+.confirmacao-box form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    color: #444444;
+}
+
+.confirmacao-box input[type="radio"] {
+    accent-color: #b08a3a;
+    margin-right: 8px;
+    cursor: pointer;
+}
+
+.confirmacao-box form h2 {
+    margin-bottom: 5px;
+}
+
+/* BOTÕES */
+
+.acoes {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+.acoes a {
+    padding: 10px;
+    border-radius: 6px;
+    text-decoration: none;
+}
+
+.cancelar {
+    background: #2a1f1a;
+    color: white;
+}
+
+.voltar {
+    background: #b08a3a;
+    color: #0b0a08;
+}
+
+/* BOTÕES DA CONFIRMAÇÃO */
+
+.confirmacao-box form button.voltar {
+    display: block;
+    width: 100%;
+    min-height: 45px;
+    margin-top: 10px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    background-color: #b08a3a;
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    font-weight: bold;
+    text-align: center;
+    cursor: pointer;
+    appearance: none;
+    transition: background-color 0.2s;
+}
+
+.confirmacao-box form button.voltar:hover {
+    background-color: #96732f;
+}
+
+.confirmacao-box a.cancelar {
+    display: block;
+    text-align: center;
+    padding: 12px;
+    border-radius: 6px;
+    background-color: #eeeeee;
+    color: #444444;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.confirmacao-box a.cancelar:hover {
+    background-color: #e2e2e2;
+}
+
+/* LOGIN E CADASTRO */
 
 .auth-shell {
     height: 100vh;
@@ -156,6 +339,7 @@ body {
 }
 
 /* FORM CENTRAL */
+
 .auth-panel {
     display: flex;
     justify-content: center;
@@ -163,6 +347,7 @@ body {
 }
 
 /* CAIXA DO FORM */
+
 .auth-form {
     width: 360px;
     display: flex;
@@ -171,6 +356,7 @@ body {
 }
 
 /* TÍTULO */
+
 .auth-form h2 {
     font-size: 28px;
     letter-spacing: 3px;
@@ -179,6 +365,7 @@ body {
 }
 
 /* INPUT GROUP */
+
 .input-group {
     display: flex;
     flex-direction: column;
@@ -192,6 +379,7 @@ body {
 }
 
 /* INPUTS */
+
 .auth-form input {
     height: 46px;
     padding: 10px 12px;
@@ -209,6 +397,7 @@ body {
 }
 
 /* BOTÕES */
+
 .auth-form button {
     margin-top: 10px;
     height: 48px;
@@ -228,6 +417,7 @@ body {
 }
 
 /* LINK LOGIN */
+
 .auth-form .link {
     text-align: center;
     margin-top: 10px;
@@ -241,6 +431,8 @@ body {
     text-decoration: underline;
 }
 
+/* IMAGENS */
+
 .img {
     width: 100%;
     height: 140px;
@@ -251,3 +443,34 @@ body {
     background-repeat: no-repeat;
 }
 
+/* RESPONSIVIDADE */
+
+@media (max-width: 600px) {
+    .confirmacao-body {
+        padding: 20px 12px;
+    }
+
+    .confirmacao-box {
+        padding: 22px;
+    }
+
+    .topbar {
+        padding: 20px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .auth-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .auth-brand {
+        padding: 35px;
+    }
+
+    .auth-brand h1 {
+        font-size: 45px;
+    }
+}
